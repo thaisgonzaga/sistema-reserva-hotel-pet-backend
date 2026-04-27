@@ -1,58 +1,73 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Reservas - Hotel Pet
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Objetivo do Projeto
 
-## About Laravel
+Este projeto é um sistema de reservas para um hotel dedicado a pets. Ele permite aos usuários gerenciar reservas de hospedagem para animais de estimação, incluindo funcionalidades como criação, edição, cancelamento e visualização de reservas. O sistema visa facilitar a administração de hotéis pet, garantindo uma experiência eficiente tanto para proprietários quanto para tutores de animais.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Arquitetura e Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+O projeto utiliza uma arquitetura baseada em API RESTful, desenvolvida com o framework Laravel (PHP). A estrutura segue o padrão MVC (Model-View-Controller) do Laravel.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Stack Tecnológica:
+- **Backend**: Laravel 11 (PHP 8.1+)
+- **Banco de Dados**: MySQL (via migrations do Laravel)
+- **Autenticação**: Laravel Sanctum para APIs
+- **Frontend Build**: Vite (para assets JavaScript/CSS)
+- **Testes**: PHPUnit
+- **Outros**: Composer para dependências PHP, NPM para dependências frontend
 
-## Learning Laravel
+### Estrutura do Projeto:
+- `app/Models/`: Modelos Eloquent (User, Reservation)
+- `app/Http/Controllers/`: Controladores da API
+- `database/migrations/`: Migrations para criação de tabelas
+- `routes/api.php`: Definição das rotas da API
+- `tests/`: Testes unitários e de feature
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Acesso e Execução do Código
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Pré-requisitos:
+- PHP 8.1 ou superior
+- Composer
+- Node.js e NPM
+- MySQL ou outro banco compatível
+- Git
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Instalação e Execução:
 
-## Agentic Development
+1. **Clone o repositório:**
+   ```bash
+   git clone <url-do-repositorio>
+   cd sistema-reserva-hotel-pet-backend
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+2. **Instale as dependências PHP:**
+   ```bash
+   composer install
+   ```
 
-```bash
-composer require laravel/boost --dev
+3. **Instale as dependências frontend:**
+   ```bash
+   npm install
+   ```
 
-php artisan boost:install
-```
+4. **Configure o ambiente:**
+   - Copie o arquivo `.env.example` para `.env`
+   - Configure as variáveis de ambiente, especialmente as do banco de dados (DB_*)
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+5. **Execute as migrations:**
+   ```bash
+   php artisan migrate
+   ```
 
-## Contributing
+6. **Inicie o servidor:**
+   ```bash
+   php artisan serve
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+7. **Para desenvolvimento frontend (opcional):**
+   ```bash
+   npm run dev
+   ```
 
-## Code of Conduct
+O servidor estará disponível em `http://localhost:8000`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
